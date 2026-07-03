@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Mama Roma — Меню до 500₽</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf3e7;
+    --paper:#fff9f0;
+    --navy:#173a5e;
+    --navy-deep:#0f2740;
+    --terracotta:#d0602f;
+    --terracotta-deep:#b8481f;
+    --gold:#c9973f;
+    --ink:#2c2116;
+    --line: rgba(23,58,94,0.15);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(208,96,47,0.07), transparent 40%),
+      radial-gradient(circle at 90% 30%, rgba(23,58,94,0.06), transparent 45%);
+    font-family:'Jost', sans-serif;
+    color:var(--ink);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    color:var(--paper);
+    background:linear-gradient(160deg, var(--navy-deep), var(--navy) 55%, var(--terracotta-deep));
+    padding:64px 24px 56px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:url('images/cover.jpg');
+    background-size:cover;
+    background-position:center 20%;
+    opacity:0.22;
+    mix-blend-mode:luminosity;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .hero .kicker{
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:#f0d9b8;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:'Caveat', cursive;
+    font-size:clamp(52px, 9vw, 96px);
+    margin:0;
+    line-height:0.95;
+    color:#ffffff;
+    text-shadow:0 3px 18px rgba(0,0,0,0.35);
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p.sub{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:clamp(16px,2.4vw,20px);
+    color:#f4e8d6;
+    max-width:560px;
+    margin:14px auto 0;
+  }
+  .hero .since{
+    margin-top:22px;
+    font-size:13px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:#d8b98c;
+  }
+
+  /* ===== NAV ===== */
+  .toc{
+    max-width:1000px;
+    margin:-30px auto 0;
+    position:relative;
+    z-index:2;
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:0 18px 40px rgba(15,39,64,0.18);
+    padding:22px 26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
+    justify-content:center;
+    border:1px solid var(--line);
+  }
+  .toc a{
+    color:var(--navy);
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:500;
+    letter-spacing:0.03em;
+    padding:6px 4px;
+    border-bottom:2px solid transparent;
+    transition:border-color .2s, color .2s;
+    white-space:nowrap;
+  }
+  .toc a:hover{ color:var(--terracotta); border-color:var(--terracotta);}
+
+  /* ===== SECTIONS ===== */
+  .section{
+    max-width:1100px;
+    margin:70px auto 0;
+    padding:0 24px;
+    scroll-margin-top:20px;
+  }
+  .section:last-of-type{ margin-bottom:80px; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .section-head .num{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    color:var(--terracotta);
+    font-size:15px;
+    border:1px solid var(--terracotta);
+    border-radius:50%;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .section-head h2{
+    font-family:'Caveat', cursive;
+    font-size:clamp(38px,5vw,52px);
+    color:var(--navy);
+    margin:0;
+    line-height:1;
+  }
+  .section-head .tagline{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    color:#8a7a63;
+    font-size:14px;
+    margin-left:auto;
+    text-align:right;
+  }
+
+  .banner{
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 14px 34px rgba(23,58,94,0.22);
+    margin-bottom:28px;
+    border:6px solid var(--paper);
+    outline:1px solid var(--line);
+  }
+  .banner img{ display:block; width:100%; height:auto; }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(255px, 1fr));
+    gap:16px;
+  }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(23,58,94,0.15);
+  }
+  .card .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .card h3{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--navy);
+    margin:0;
+    line-height:1.25;
+  }
+  .card .price{
+    font-family:'Jost', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--terracotta-deep);
+    white-space:nowrap;
+    background:rgba(208,96,47,0.09);
+    padding:3px 10px;
+    border-radius:20px;
+    flex-shrink:0;
+  }
+  .card p{
+    margin:8px 0 0;
+    font-size:13px;
+    color:#6b5d4c;
+    line-height:1.45;
+  }
+  .card .badge{
+    display:inline-block;
+    margin-top:9px;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:2px 8px;
+    border-radius:20px;
+  }
+
+  hr.rule{
+    border:none;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--line), transparent);
+    margin:60px auto;
+    max-width:1100px;
+  }
+
+  footer{
+    text-align:center;
+    padding:50px 24px 60px;
+    color:#8a7a63;
+    font-size:13px;
+  }
+  footer .wolf{ font-size:22px; margin-bottom:8px; }
+  footer .brand{
+    font-family:'Caveat', cursive;
+    font-size:28px;
+    color:var(--navy);
+  }
+
+  @media (max-width:600px){
+    .section{margin-top:50px;}
+    .section-head{flex-wrap:wrap;}
+    .section-head .tagline{margin-left:0; text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Vera Cucina · Since 1998</div>
+    <h1>Mama Roma <span>—</span> до 500₽</h1>
+    <p class="sub">Все позиции меню дешевле 500 рублей — салаты, супы, паста, пицца, гарниры и дольче, собранные в одном месте.</p>
+    <div class="since">Настоящая итальянская кухня</div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#insalate">Insalate</a>
+  <a href="#zuppa">Zuppa</a>
+  <a href="#pasta">Pasta</a>
+  <a href="#grill">Grill &amp; Rizotto</a>
+  <a href="#extra">Extra</a>
+  <a href="#pizza">Pizza</a>
+  <a href="#focaccia">Focaccia e Vino</a>
+  <a href="#dolce">Dolce</a>
+</nav>
+
+<!-- ===================== INSALATE ===================== -->
+<section class="section" id="insalate">
+  <div class="section-head">
+    <div class="num">01</div>
+    <h2>Insalate</h2>
+    <div class="tagline">салаты &amp; закуски</div>
+  </div>
+  <div class="banner"><img src="images/insalate1.jpg" alt="Insalate"></div>
+
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Insalata Primavera</h3><span class="price">385 ₽</span></div><p>Салат из свежих овощей с оливковым маслом Extra Virgin</p></div>
+    <div class="card"><div class="row"><h3>Греческий салат</h3><span class="price">495 ₽</span></div><p>Сладкий перец, огурцы, помидоры черри, красный лук, сицилийские бурые оливки, сыр фета, оливковое масло</p></div>
+    <div class="card"><div class="row"><h3>Зелёный салат с авокадо и киви</h3><span class="price">455 ₽</span></div><p>Шпинат, зелёный горошек, огурец, сельдерей с соусом из шпината и тархуна</p></div>
+    <div class="card"><div class="row"><h3>Авокадо с креветками</h3><span class="price">495 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Салат из авокадо</h3><span class="price">495 ₽</span></div><p>Авокадо, бакинские томаты с зеленью в горчично-медовом соусе</p></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/insalate2.jpg" alt="Insalate &amp; Burrata"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Insalata Fresca</h3><span class="price">395 ₽</span></div><p>Салат из свежих овощей с авокадо и сливочным маслом Extra Virgin</p></div>
+    <div class="card"><div class="row"><h3>Нежная моцарелла в хрустящей корочке</h3><span class="price">455 ₽</span></div><p>С соусом Mama Roma</p></div>
+    <div class="card"><div class="row"><h3>Салат из цукини</h3><span class="price">335 ₽</span></div><p>Цукини, шампиньоны, оливковое масло, перец чили</p></div>
+    <div class="card"><div class="row"><h3>Капрезе</h3><span class="price">495 ₽</span></div><p>Нежная страчателла с бакинскими помидорами, оливковым маслом Extra Virgin и базиликом</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== ZUPPA ===================== -->
+<section class="section" id="zuppa">
+  <div class="section-head">
+    <div class="num">02</div>
+    <h2>Zuppa</h2>
+    <div class="tagline">супы &amp; фокачча</div>
+  </div>
+  <div class="banner"><img src="images/zuppa.jpg" alt="Zuppa"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Суп-гуляш по-тоскански</h3><span class="price">495 ₽</span></div><p>Мясной суп с говядиной, свининой, куриным филе, овощами и нутом</p></div>
+    <div class="card"><div class="row"><h3>Крем-суп с белыми грибами</h3><span class="price">445 ₽</span></div><p>Грибной крем-суп с хрустящими сухариками</p></div>
+    <div class="card"><div class="row"><h3>Суп-пюре из брокколи с горгонзолой</h3><span class="price">385 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Томатный суп</h3><span class="price">435 ₽</span></div><p>С поджаренным тостом и сыром моцарелла</p></div>
+    <div class="card"><div class="row"><h3>Куриный суп</h3><span class="price">345 ₽</span></div><p>Классический куриный суп</p></div>
+    <div class="card"><div class="row"><h3>Тыквенный крем-суп</h3><span class="price">395 / 495 ₽</span></div><p>С пармезаном / с тигровыми креветками</p></div>
+    <div class="card"><div class="row"><h3>Zuppa di Salmone</h3><span class="price">495 ₽</span></div><p>Сливочный суп с лососем, нежной треской, помидорами черри, картофелем и пряными травами</p></div>
+    <div class="card"><div class="row"><h3>Минестроне</h3><span class="price">335 ₽</span></div><p>Овощной пряный суп с соусом Наполи</p></div>
+    <div class="card"><div class="row"><h3>Итальянская пита</h3><span class="price">255 ₽</span></div><p>С ароматным маслом</p></div>
+    <div class="card"><div class="row"><h3>Фокачча</h3><span class="price">460 ₽</span></div><p>С рикоттой, шпинатом, соусом Песто и трюфельным маслом</p></div>
+    <div class="card"><div class="row"><h3>Фокачча</h3><span class="price">485 ₽</span></div><p>С сыром горгонзола, кедровыми орешками и мёдом</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== PASTA ===================== -->
+<section class="section" id="pasta">
+  <div class="section-head">
+    <div class="num">03</div>
+    <h2>Pasta</h2>
+    <div class="tagline">паста, равиоли &amp; лазанья</div>
+  </div>
+  <div class="banner"><img src="images/pasta1.jpg" alt="Pasta"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Казаречче</h3><span class="price">495 ₽</span></div><p>С баклажанами и грибами</p></div>
+    <div class="card"><div class="row"><h3>Лазанья мясная</h3><span class="price">495 ₽</span></div><p>Классическая мясная лазанья</p></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/pasta2.jpg" alt="Pasta 2"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Спагетти Болоньезе</h3><span class="price">485 ₽</span></div><p>С мясным фаршем и соусом Наполи</p></div>
+    <div class="card"><div class="row"><h3>Домашние равиоли с рикоттой</h3><span class="price">495 ₽</span></div><p>В соусе из сливочного масла с фисташками</p></div>
+    <div class="card"><div class="row"><h3>Спагетти с песто, креветками и страчателлой</h3><span class="price">495 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Ригатони с сальсиччей</h3><span class="price">475 ₽</span></div><p>Оливками в сливочно-томатном соусе</p></div>
+    <div class="card"><div class="row"><h3>Спагетти Карбонара</h3><span class="price">485 ₽</span></div><p>В сливочном соусе с беконом и желтком</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== GRILL / RIZOTTO ===================== -->
+<section class="section" id="grill">
+  <div class="section-head">
+    <div class="num">04</div>
+    <h2>Grill &amp; Rizotto</h2>
+    <div class="tagline">гриль &amp; ризотто</div>
+  </div>
+  <div class="banner"><img src="images/grill.jpg" alt="Grill"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Овощи на гриле</h3><span class="price">365 ₽</span></div></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/carne_rizotto.jpg" alt="Carne &amp; Rizotto"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Ризотто с пармезаном</h3><span class="price">425 ₽</span></div><p>+130 ₽ с белыми грибами, +165 ₽ с тигровыми креветками</p></div>
+    <div class="card"><div class="row"><h3>Ризотто с песто</h3><span class="price">455 ₽</span></div><p>И кедровыми орешками</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== EXTRA ===================== -->
+<section class="section" id="extra">
+  <div class="section-head">
+    <div class="num">05</div>
+    <h2>Extra</h2>
+    <div class="tagline">гарниры</div>
+  </div>
+  <div class="banner"><img src="images/extra.jpg" alt="Extra"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Запечённые баклажаны</h3><span class="price">395 ₽</span></div><p>С пармезаном, томатами и базиликом</p></div>
+    <div class="card"><div class="row"><h3>Цукини аль форно</h3><span class="price">290 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Овощи на пару</h3><span class="price">265 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Запечённая цветная капуста</h3><span class="price">365 ₽</span></div><p>Под сливочно-сырным соусом</p></div>
+    <div class="card"><div class="row"><h3>Patate di Casa</h3><span class="price">265 ₽</span></div><p>Картофель по-деревенски с двумя соусами</p></div>
+    <div class="card"><div class="row"><h3>Овощи на гриле</h3><span class="price">365 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Картофельное пюре</h3><span class="price">255 / 445 ₽</span></div><p>Обычное / с жульеном из белых грибов</p></div>
+    <div class="card"><div class="row"><h3>Цукини с соусом Наполи и пармезаном</h3><span class="price">355 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Картофель фри</h3><span class="price">285 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Картофель фри Триколоре</h3><span class="price">395 ₽</span></div><p>Гуакамоле, тартар из томатов, пикантный сливочный соус</p></div>
+    <div class="card"><div class="row"><h3>Любой соус</h3><span class="price">75 ₽</span></div><p>Mama Roma · Тар-тар · Медово-горчичный · Барбекю · Горгонзола</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== PIZZA ===================== -->
+<section class="section" id="pizza">
+  <div class="section-head">
+    <div class="num">06</div>
+    <h2>Pizza</h2>
+    <div class="tagline">napoletana T.S.G. &amp; gourmet</div>
+  </div>
+  <div class="banner"><img src="images/pizza1.jpg" alt="Pizza Napoli 1"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Маргарита</h3><span class="price">395 ₽</span></div><p>Томаты, сыр моцарелла</p></div>
+    <div class="card"><div class="row"><h3>Маргарита с копчёной проволой <span class="badge">offerta</span></h3><span class="price">495 ₽</span></div><p>Сыр провола аффумиката, соус Наполи, базилик</p></div>
+    <div class="card"><div class="row"><h3>Итальянский хлеб</h3><span class="price">240 ₽</span></div><p>Со сливочным маслом</p></div>
+    <div class="card"><div class="row"><h3>Сырная фокачча <span class="badge">offerta</span></h3><span class="price">415 ₽</span></div><p>С соусом Бьянко, моцареллой, сыром эмменталь и пармезаном</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с розмарином</h3><span class="price">245 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Фокачча с соусом Песто</h3><span class="price">265 ₽</span></div></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/pizza2.jpg" alt="Pizza Napoli 2"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Прошутто Фунги</h3><span class="price">495 ₽</span></div><p>Ветчина, грибы, томаты, сыр моцарелла</p></div>
+    <div class="card"><div class="row"><h3>Пепперони</h3><span class="price">495 ₽</span></div><p>Салями, томаты, сыр моцарелла</p></div>
+    <div class="card"><div class="row"><h3>Пульчинелла</h3><span class="price">495 ₽</span></div><p>Домашний бекон, салями, моцарелла</p></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/pizza_gourmet.jpg" alt="Pizza Gourmet"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Кальцоне Ham, Cheese &amp; Mushrooms</h3><span class="price">495 ₽</span></div><p>Ветчина, грибы, моцарелла, пармезан, эмменталь и соус Наполи</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== FOCACCIA E VINO ===================== -->
+<section class="section" id="focaccia">
+  <div class="section-head">
+    <div class="num">07</div>
+    <h2>Focaccia e Vino</h2>
+    <div class="tagline">фокачча к вину</div>
+  </div>
+  <div class="banner"><img src="images/focaccia_vino.jpg" alt="Focaccia e Vino"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Фокачча с копчёным лососем</h3><span class="price">490 ₽</span></div><p>Брусничный соус и розовый перец</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с грушей и горгонзолой</h3><span class="price">395 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Фокачча с грибами и трюфелем</h3><span class="price">475 ₽</span></div><p>Пармезан, моцарелла и зелень</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с салями и черри</h3><span class="price">475 ₽</span></div><p>Рукколой и моцареллой</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с тартаром из форели</h3><span class="price">495 ₽</span></div><p>Соус из авокадо и руккола</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с цукини, брокколи и перчини</h3><span class="price">455 ₽</span></div><p>С соусом Наполи</p></div>
+    <div class="card"><div class="row"><h3>Фокачча с мортаделлой</h3><span class="price">495 ₽</span></div><p>Страчателла и фисташки</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ===================== DOLCE ===================== -->
+<section class="section" id="dolce">
+  <div class="section-head">
+    <div class="num">08</div>
+    <h2>Dolce</h2>
+    <div class="tagline">десерты</div>
+  </div>
+  <div class="banner"><img src="images/dolce1.jpg" alt="Dolce 1"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Черёмуховый торт</h3><span class="price">395 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Клубничный тирамису</h3><span class="price">395 ₽</span></div><p>С нежным маскарпоне</p></div>
+    <div class="card"><div class="row"><h3>Медовик</h3><span class="price">435 ₽</span></div><p>С ванильным соусом</p></div>
+    <div class="card"><div class="row"><h3>Захер</h3><span class="price">415 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Чизкейк с маракуйей</h3><span class="price">395 ₽</span></div><p>С малиновым соусом и сезонными ягодами</p></div>
+    <div class="card"><div class="row"><h3>Тирамису</h3><span class="price">355 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Панна котта</h3><span class="price">395 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Яблочный штрудель</h3><span class="price">380 ₽</span></div><p>С ванильным мороженым</p></div>
+    <div class="card"><div class="row"><h3>Мороженое «Тре Амичи»</h3><span class="price">395 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Рикотта с грушей</h3><span class="price">385 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Дубайский чизкейк с фисташками</h3><span class="price">435 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Фокачча с нутеллой</h3><span class="price">395 ₽</span></div><p>Фисташковый крем, клубника и ванильное мороженое</p></div>
+    <div class="card"><div class="row"><h3>Миндальный торт</h3><span class="price">445 ₽</span></div></div>
+  </div>
+
+  <div class="banner" style="margin-top:28px;"><img src="images/dolce2.jpg" alt="Dolce 2"></div>
+  <div class="cards">
+    <div class="card"><div class="row"><h3>Sorbetto al limone</h3><span class="price">345 ₽</span></div><p>Лимонный сорбет</p></div>
+    <div class="card"><div class="row"><h3>Macedonia</h3><span class="price">390 ₽</span></div><p>Фруктовый десерт из сезонных фруктов и ягод на подушке из заварного крема</p></div>
+    <div class="card"><div class="row"><h3>Semifreddo</h3><span class="price">335 ₽</span></div><p>Итальянское мороженое ручной работы с карамелизированным фундуком и кленовым сиропом</p></div>
+    <div class="card"><div class="row"><h3>Dolce al cocco e mango</h3><span class="price">365 ₽</span></div><p>Кокосовые сливки и кокосовый сироп, пюре манго, манго сушёное и кокосовые чипсы</p></div>
+    <div class="card"><div class="row"><h3>Croccantini alla Romana</h3><span class="price">275 ₽</span></div><p>Миндально-карамельные с шоколадом и клубникой</p></div>
+    <div class="card"><div class="row"><h3>Frutti di Stagione</h3><span class="price">365 ₽</span></div><p>Сезонные фрукты: дыня канталупа/манго, клубника, голубика</p></div>
+    <div class="card"><div class="row"><h3>Napoleon</h3><span class="price">395 ₽</span></div></div>
+    <div class="card"><div class="row"><h3>Cioccolatini</h3><span class="price">135 ₽</span></div><p>Итальянские конфеты ручной работы</p></div>
+    <div class="card"><div class="row"><h3>Invisible Apple Pie</h3><span class="price">375 ₽</span></div><p>Яблочно-карамельный тарт с мороженым</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wolf">🐺</div>
+  <div class="brand">Mama Roma</div>
+  <div>Vera Cucina · Since 1998</div>
+</footer>
+
+</body>
+</html>
